@@ -3,151 +3,475 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102b32">
+<meta name="theme-color" content="#070b26">
 <title>Christmas Love Countdown</title>
+<meta name="claude:search" content="A Christmas countdown to a reunion. A live timer of days, hours, minutes and seconds sits on a snowy night sky, above a scene where one bunny walks a lantern-lit path toward another bunny waiting at a cabin. A handwritten note changes every day, and tapping the page sends up floating hearts. Also a love timer or long-distance countdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
 <style>
-:root { --night:#0b182c; --mid:#153e48; --horizon:#526e80; --gold:#ffe2a1; --cream:#fff6e8; --muted:#c9dcd9; --progress:0%; --warm:0; }
-* { box-sizing:border-box; }
-body { margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; padding:90px 16px 180px; background:#0b182c; color:var(--cream); font-family:Georgia,'Times New Roman',serif; position:relative; isolation:isolate; overflow-x:hidden; }
-.sky,.snowfall,.landscape,.garland { position:fixed; pointer-events:none; }
-.sky { inset:0; z-index:-4; background:radial-gradient(ellipse at 50% 78%,rgba(252,193,135,calc(.08 + var(--warm)*.21)),transparent 56%),linear-gradient(180deg,var(--night),var(--mid) 60%,var(--horizon)); }
-.stars { position:absolute; inset:0; background-image:radial-gradient(circle,#fff6dc 1px,transparent 1.6px),radial-gradient(circle,#d2e8ef 1px,transparent 1.5px),radial-gradient(circle,#f9c981 1px,transparent 1.5px); background-size:127px 143px,191px 177px,239px 211px; background-position:17px 30px,82px 11px,144px 72px; opacity:.65; mask-image:linear-gradient(#000 30%,transparent 86%); }
-.moon { position:absolute; top:12%; right:12%; width:clamp(54px,8vw,95px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 34% 30%,#fffdf2,#f4e3ba 72%,#c9bfb1); box-shadow:0 0 42px #f8e5bb66,0 0 105px #f8e5bb25; }
-.aurora { position:absolute; width:80%; height:20%; top:13%; left:-20%; border-radius:50%; background:#4ba99c; filter:blur(75px); opacity:.15; transform:rotate(-17deg); }
-.garland { z-index:4; inset:0 0 auto; width:100%; height:76px; }
-.bulb { animation:twinkle 3s ease-in-out infinite alternate; }
-@keyframes twinkle { from {opacity:.55} to {opacity:1} }
-.landscape { z-index:-2; bottom:0; left:0; width:100%; height:clamp(180px,36vh,340px); }
-.snowfall { inset:0; z-index:3; overflow:hidden; }
-.flake { position:absolute; top:-25px; left:var(--x); width:var(--size); height:var(--size); background:#fff; border-radius:50%; opacity:var(--opacity); box-shadow:0 0 7px #dcefff66; animation:fall var(--duration) linear var(--delay) infinite; }
-@keyframes fall { 0% {transform:translate3d(0,-25px,0)} 50% {transform:translate3d(var(--drift),52vh,0)} 100% {transform:translate3d(0,110vh,0)} }
-.card { width:min(100%,660px); position:relative; z-index:2; padding:30px 36px 26px; border-radius:25px; border:1px solid #e8c78b70; background:linear-gradient(155deg,#173b3deb,#0b222bed); box-shadow:0 25px 80px #06141b88, inset 0 0 0 5px #f2d3940a; text-align:center; backdrop-filter:blur(14px); }
-.card::before,.card::after { content:'✧'; position:absolute; top:11px; color:var(--gold); font-size:25px; }
-.card::before {left:15px} .card::after {right:15px}
-.eyebrow {font:600 10px/1.5 'Segoe UI',sans-serif; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin:0 0 12px;}
-.love {font-size:23px; letter-spacing:5px; margin:0 0 7px;}
-h1 {font-size:clamp(29px,5vw,46px); font-weight:normal; letter-spacing:-.035em; line-height:1.04; margin:0; text-wrap:balance;}
-.subtitle {color:#ebcfa8; font-size:15px; font-style:italic; margin:11px 0 23px;}
-.timer {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
-.unit {padding:14px 3px 11px; border-radius:13px; border:1px solid #d5bd8b38; background:#f8e8c509; min-width:0;}
-.value {display:block; font-size:clamp(31px,7vw,54px); line-height:1; font-variant-numeric:tabular-nums; color:var(--cream); text-shadow:0 0 20px #ffdb9a22;}
-.unit-label {display:block; margin-top:8px; color:var(--gold); font:600 10px/1.2 'Segoe UI',sans-serif; text-transform:uppercase; letter-spacing:.12em;}
-.totals {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 16px; margin:19px 0 20px; font-family:'Segoe UI',sans-serif;}
-.total {display:flex; align-items:baseline; justify-content:space-between; gap:4px; padding:0 0 7px; border-bottom:1px solid #d5bd8b22; color:var(--muted); font-size:12px;}
-.total strong {color:#fff3dd; font-size:13px; font-variant-numeric:tabular-nums; font-weight:500;}
-.progress-meta,.dates {display:flex; justify-content:space-between; gap:8px; font:11px/1.4 'Segoe UI',sans-serif; color:var(--muted);}
-.progress-meta {margin-bottom:7px;}
-.progress-meta strong {color:var(--gold); font-weight:600; font-variant-numeric:tabular-nums;}
-.track {height:7px; background:#ffffff13; border-radius:20px; position:relative;}
-.fill {width:var(--progress); height:100%; border-radius:20px; background:linear-gradient(90deg,#9f413f,#e29c68,#ffe7a9); box-shadow:0 0 13px #ffc87a66;}
-.dates {margin-top:7px;}
-.footer {margin:19px 0 0; color:#f5ddbd; font-size:15px; font-style:italic;}
-.heart {color:#ee949b; display:inline-block; animation:beat 2.4s ease-in-out infinite;}
-@keyframes beat {50% {transform:scale(1.18)}}
-@media (max-width:480px) {body{padding:78px 12px 155px}.card{padding:25px 15px 20px}.timer{gap:5px}.unit{padding:12px 1px 9px}.unit-label{font-size:9px;letter-spacing:.04em}.totals{gap:8px 10px}.total{font-size:11px}.total strong{font-size:12px}.landscape{height:190px}.moon{top:9%;right:8%}}
-@media (max-height:680px) and (min-width:481px) {body{padding:64px 16px 100px}.card{padding-top:22px;padding-bottom:18px}.subtitle{margin-bottom:15px}.totals{margin:12px 0}.footer{margin-top:12px}.landscape{height:180px}}
-@media (prefers-reduced-motion:reduce) {.bulb,.flake,.heart{animation:none}.flake{top:var(--still)} }
+:root{
+  /* Layout: words sit straight on the night sky, left-aligned. A handwritten note leans on the right.
+     The snowy path along the bottom is the progress bar: she walks it toward the cabin. One night world, no light theme. */
+  --night:#070b26; --dusk:#1d2357; --horizon:#4a4f8f; /* sky, top to bottom. The script warms these as the day gets closer */
+  --glow:#ffd08a;   /* lantern amber, the accent */
+  --rose:#ff93a8;   /* love */
+  --snow:#f2f5ff;   /* text and snow */
+  --mist:#a9b3dc;   /* quiet text */
+  --warm:0;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+  --label:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--night);color:var(--snow);font-family:var(--display);overflow-x:hidden;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="stars"></div><div class="aurora"></div><div class="moon"></div></div>
-<svg class="garland" viewBox="0 0 1200 76" preserveAspectRatio="none" aria-hidden="true"><path id="wire" d="M-30 -6 Q100 93 250 11 T530 11 T810 11 T1090 11 T1370 11" fill="none" stroke="#28473b" stroke-width="3"/><g id="lights"></g></svg>
-<svg class="landscape" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
- <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#e1edf0"/><stop offset="1" stop-color="#8faebc"/></linearGradient>
- <linearGradient id="pine" x2="0.25" y2="1"><stop stop-color="#2c615b"/><stop offset="1" stop-color="#0a2b31"/></linearGradient>
- <radialGradient id="window"><stop stop-color="#fff5b5"/><stop offset="1" stop-color="#e9a754"/></radialGradient>
- <g id="fir"><path d="M-6 0H6V-30H-6Z" fill="#60483d"/><path d="M0-144 -34-87 -20-89 -48-45 -30-48 -60-10 Q0 5 60-10 L30-48 48-45 20-89 34-87Z" fill="url(#pine)"/><path d="M0-144 -34-87 -16-93 0-88 16-93 34-87ZM-27-77 -48-45 -25-52 0-46 25-52 48-45 27-77 14-66 0-70 -14-66ZM-38-37 -60-10 Q0 5 60-10 L38-37 18-25 0-29 -18-25Z" fill="#d5e5e9" opacity=".8"/></g>
- <g id="cabin"><rect x="-54" y="-77" width="108" height="70" rx="3" fill="#74443f"/><path d="M-68-72 0-130 68-72Z" fill="#203c43"/><path d="M-72-75 0-136 72-75 62-70 0-121 -62-70Z" fill="#f2f5ee"/><rect x="28" y="-122" width="13" height="29" fill="#754b45"/><rect x="26" y="-126" width="17" height="7" rx="2" fill="#e9efed"/><rect x="-39" y="-57" width="27" height="29" rx="2" fill="url(#window)"/><rect x="12" y="-57" width="27" height="29" rx="2" fill="url(#window)"/><path d="M-25.5-57V-28M-39-42H-12M25.5-57V-28M12-42H39" stroke="#875b48" stroke-width="2"/><rect x="-8" y="-36" width="16" height="29" rx="7" fill="#423330"/><circle cx="4" cy="-20" r="1.7" fill="#f2c879"/><path d="M-59-7Q0-12 59-7" stroke="#edf3f1" stroke-width="8" stroke-linecap="round"/></g>
-</defs>
-<path d="M0 180Q140 65 300 139T590 160T875 113T1200 154V320H0Z" fill="#466875" opacity=".65"/>
-<path d="M0 205Q190 138 390 203T760 167T1200 174V320H0Z" fill="#7696a2"/>
-<g opacity=".72"><use href="#fir" transform="translate(80 221) scale(.72)"/><use href="#fir" transform="translate(145 216) scale(.5)"/><use href="#fir" transform="translate(250 223) scale(.6)"/><use href="#fir" transform="translate(925 221) scale(.7)"/><use href="#fir" transform="translate(1055 214) scale(.58)"/><use href="#fir" transform="translate(1150 211) scale(.82)"/></g>
-<path d="M0 247Q180 198 380 241T780 230T1200 226V320H0Z" fill="url(#snow)"/>
-<use href="#fir" transform="translate(75 308) scale(1.42)"/><use href="#fir" transform="translate(205 285) scale(.93)"/><use href="#fir" transform="translate(1110 304) scale(1.45)"/><use href="#fir" transform="translate(984 282) scale(.9)"/>
-<g transform="translate(600 298)"><ellipse cy="-3" rx="164" ry="13" fill="#678c9a" opacity=".45"/><use href="#cabin" transform="translate(0 -7) scale(.92)"/><g transform="translate(-113 0) scale(.86)"><use href="#fir"/><path d="M0-153 3-145 12-145 5-140 8-132 0-137 -8-132 -5-140 -12-145 -3-145Z" fill="#ffe6a1" style="filter:drop-shadow(0 0 6px #ffd78b)"/><path d="M-22-91Q0-75 22-91M-37-54Q0-32 37-54M-49-20Q0 3 49-20" stroke="#e9c585" stroke-width="1.8" fill="none"/><g fill="#d46c70"><circle cx="-18" cy="-83" r="4"/><circle cx="21" cy="-56" r="4"/><circle cx="-34" cy="-25" r="4"/></g><g fill="#fff0ad"><circle cx="12" cy="-94" r="3"/><circle cx="-16" cy="-49" r="3"/><circle cx="26" cy="-18" r="3"/></g></g><use href="#fir" transform="translate(112 0) scale(.77)"/></g>
-<path d="M0 308Q270 287 470 315T850 307T1200 304V320H0Z" fill="#edf3f3" opacity=".85"/>
-</svg>
-<div class="snowfall" id="snowfall" aria-hidden="true"></div>
-<main class="card">
- <p class="eyebrow">Christmas bunny countdown</p>
- <div class="love" aria-hidden="true">🐰</div>
- <h1 id="title">Until we're together</h1>
- <p class="subtitle" id="subtitle">💗 My Fiancé 💗</p>
- <div class="timer" role="group" aria-label="Time remaining">
-  <div class="unit"><span class="value" id="days">00</span><span class="unit-label">Days</span></div>
-  <div class="unit"><span class="value" id="hours">00</span><span class="unit-label">Hours</span></div>
-  <div class="unit"><span class="value" id="minutes">00</span><span class="unit-label">Minutes</span></div>
-  <div class="unit"><span class="value" id="seconds">00</span><span class="unit-label">Seconds</span></div>
- </div>
- <div class="totals">
-  <div class="total"><span>Total hours</span><strong id="totalHours">—</strong></div>
-  <div class="total"><span>Total minutes</span><strong id="totalMinutes">—</strong></div>
-  <div class="total"><span>Total seconds</span><strong id="totalSeconds">—</strong></div>
-  <div class="total"><span>Milliseconds</span><strong id="totalMilliseconds">—</strong></div>
- </div>
- <div class="progress-meta"><span>Closer to you with every second</span><strong id="percent">0.00%</strong></div>
- <div class="track" id="progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill"></div></div>
- <div class="dates"><span>7 December</span><span>22 December</span></div>
- <p class="footer">All I want for Christmas is you. <span class="heart">♥</span></p>
+
+<style>
+.sky{position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(ellipse 75% 48% at 86% 100%,rgba(255,186,140,calc(.10 + var(--warm)*.32)),transparent 70%),
+  linear-gradient(180deg,var(--night),var(--dusk) 58%,var(--horizon))}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.moon{position:fixed;z-index:-1;top:clamp(96px,14vh,150px);right:8%;width:clamp(54px,8vw,96px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 30%,#fffdf4,#f6e6c2 70%,#cfc3b8);box-shadow:0 0 44px #f8e5bb55,0 0 120px #f8e5bb22}
+#garland{position:fixed;z-index:4;top:0;left:0;width:100%;height:70px;pointer-events:none}
+.bulb{animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.5}to{opacity:1}}
+</style>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+<svg id="garland" aria-hidden="true"><path id="wire" fill="none" stroke="#2c3a5e" stroke-width="2.5"/><g id="lights"></g></svg>
+
+<style>
+.stage{width:100%;max-width:1080px;margin:0 auto;padding:92px 24px 28px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr);gap:28px 56px;align-items:center}
+.eyebrow{margin:0 0 14px;font:600 11px/1.5 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+h1{margin:0;font-weight:300;font-size:clamp(38px,5.8vw,70px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--glow)}
+.for{margin:14px 0 0;font-size:clamp(16px,1.9vw,19px);font-style:italic;font-weight:300;color:var(--mist)}
+
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 0;max-width:600px}
+.unit{padding-left:clamp(8px,2vw,18px);border-left:1px solid #ffffff1f;min-width:0}
+.unit:first-child{padding-left:0;border-left:0}
+.num{display:flex;font-size:clamp(44px,11.4vw,94px);font-weight:300;line-height:.95;letter-spacing:-.02em;text-shadow:0 0 34px #ffd08a2e}
+.num .d{display:inline-block;width:.6em;text-align:center}
+.lab{display:block;margin-top:8px;font:600 10.5px/1.2 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin:30px 0 0;max-width:600px}
+.stats div{border-top:1px solid #ffffff1f;padding-top:9px;min-width:0}
+.stats dt{font:600 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.stats dd{margin:5px 0 0;font-size:clamp(17px,2.1vw,21px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kiss{margin:22px 0 0;font:400 13px/1.5 var(--label);color:var(--mist)}
+.kiss b{font-weight:600;color:var(--snow)}
+.heart{display:inline-block;color:var(--rose);animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.22)}}
+
+.note{position:relative;justify-self:end;width:100%;max-width:330px;margin-top:70px;padding:28px 26px 20px;background:#fff3df;color:#3b2b52;border-radius:3px;transform:rotate(2.2deg);box-shadow:0 18px 50px #03061a99,0 2px 0 #e9d6b6}
+.note::before{content:'';position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;background:#ffd08a99;transform:rotate(-4deg);box-shadow:0 1px 3px #0002}
+.note-day{margin:0 0 8px;font:600 10.5px/1.4 var(--label);letter-spacing:.16em;text-transform:uppercase;color:#a36b52}
+.note-text{margin:0;font:500 27px/1.2 var(--hand);min-height:2.4em;text-wrap:pretty}
+.note-sign{margin:12px 0 0;font:700 23px/1 var(--hand);text-align:right;color:#c9556f}
+
+@media (max-width:820px){
+  .stage{grid-template-columns:minmax(0,1fr);padding:78px 20px 20px;gap:26px}
+  h1{max-width:6.2em}
+  .timer{margin-top:26px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+  .note{justify-self:start;max-width:360px;margin:8px 0 0 4px;transform:rotate(-1.4deg)}
+  .note-text{font-size:25px}
+}
+</style>
+<main class="stage">
+  <div class="words">
+    <p class="eyebrow" id="arrival">Arriving 21 December</p>
+    <h1 id="title">Until we're <em>together</em></h1>
+    <p class="for" id="subtitle">Every second brings you closer, my love.</p>
+
+    <div class="timer" role="group" aria-label="Time remaining">
+      <div class="unit"><span class="num" id="days"><span class="d">0</span><span class="d">0</span></span><span class="lab">Days</span></div>
+      <div class="unit"><span class="num" id="hours"><span class="d">0</span><span class="d">0</span></span><span class="lab">Hours</span></div>
+      <div class="unit"><span class="num" id="minutes"><span class="d">0</span><span class="d">0</span></span><span class="lab">Minutes</span></div>
+      <div class="unit"><span class="num" id="seconds"><span class="d">0</span><span class="d">0</span></span><span class="lab">Seconds</span></div>
+    </div>
+
+    <dl class="stats">
+      <div><dt>Sleeps left</dt><dd id="sleeps"></dd></div>
+      <div><dt>Hours</dt><dd id="totalHours"></dd></div>
+      <div><dt>Heartbeats</dt><dd id="beats"></dd></div>
+      <div><dt>Milliseconds</dt><dd id="totalMs"></dd></div>
+    </dl>
+
+    <p class="kiss"><span class="heart" aria-hidden="true">♥</span> Tap anywhere for a kiss. <b id="kissCount"></b></p>
+  </div>
+
+  <aside class="note" aria-label="Today's note">
+    <p class="note-day" id="noteDay"></p>
+    <p class="note-text" id="noteText"></p>
+    <p class="note-sign" id="noteSign"></p>
+  </aside>
 </main>
+
+<style>
+.journey{margin-top:auto;position:relative}
+.journey-meta{max-width:1080px;margin:0 auto;padding:0 24px 6px;font:400 13px/1.5 var(--label);color:var(--mist)}
+.journey-meta strong{font:400 22px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--glow);margin-right:4px}
+.journey-meta span{display:block}
+#scene{display:block;width:100%;height:clamp(230px,34vh,340px);overflow:hidden}
+.lantern .flame{fill:#3d4680}
+.lantern .halo{fill:url(#haloG);opacity:0}
+.lantern.lit .flame{fill:#ffe6ad;animation:flicker 2.6s ease-in-out infinite alternate}
+.lantern.lit .halo{opacity:1}
+@keyframes flicker{from{opacity:.78}to{opacity:1}}
+.who{font:700 19px var(--hand);fill:var(--glow);text-anchor:middle}
+.scene-date{font:600 11px var(--label);letter-spacing:.12em;fill:#5e6ea8;text-transform:uppercase}
+#her .hop{animation:hop 1.6s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes hop{0%,46%,100%{transform:translateY(0)}22%{transform:translateY(-7px)}}
+.thought{fill:var(--rose);transform-box:fill-box;transform-origin:center;animation:thought 4.2s ease-in-out infinite}
+@keyframes thought{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-22px) scale(1.05);opacity:0}}
+.puff{fill:#dfe6ff;opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 6s linear infinite}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.42}100%{transform:translate(18px,-52px) scale(1.9);opacity:0}}
+#together{display:none}
+#together path{fill:var(--rose);transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+.arrived #together{display:block}
+.arrived #him .hop{animation:hop 1.6s cubic-bezier(.3,0,.4,1) -.8s infinite}
+.arrived .thought,.arrived .who{display:none}
+@media (max-width:820px){.journey-meta{padding:0 20px 4px}}
+</style>
+<section class="journey">
+  <p class="journey-meta" role="progressbar" id="progress" aria-label="The way to you" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <strong id="percent"></strong> of the way to you
+    <span id="lanternLine"></span>
+  </p>
+  <svg id="scene" aria-hidden="true">
+    <defs>
+      <linearGradient id="snowG" x2="0" y2="1"><stop stop-color="#f4f7ff"/><stop offset="1" stop-color="#a7b6e6"/></linearGradient>
+      <linearGradient id="pine" x2="0.25" y2="1"><stop stop-color="#2a5a78"/><stop offset="1" stop-color="#0b2140"/></linearGradient>
+      <radialGradient id="haloG"><stop stop-color="#ffd08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="window"><stop stop-color="#fff5b5"/><stop offset="1" stop-color="#eda651"/></radialGradient>
+      <g id="fir"><path d="M-6 0H6V-30H-6Z" fill="#4a3a48"/><path d="M0-144 -34-87 -20-89 -48-45 -30-48 -60-10 Q0 5 60-10 L30-48 48-45 20-89 34-87Z" fill="url(#pine)"/><path d="M0-144 -34-87 -16-93 0-88 16-93 34-87ZM-27-77 -48-45 -25-52 0-46 25-52 48-45 27-77 14-66 0-70 -14-66ZM-38-37 -60-10 Q0 5 60-10 L38-37 18-25 0-29 -18-25Z" fill="#dde6fb" opacity=".85"/></g>
+      <g id="cabin"><rect x="-54" y="-77" width="108" height="70" rx="3" fill="#7a4650"/><path d="M-68-72 0-130 68-72Z" fill="#232a5a"/><path d="M-72-75 0-136 72-75 62-70 0-121 -62-70Z" fill="#f4f6ff"/><rect x="28" y="-122" width="13" height="29" fill="#7a4d55"/><rect x="26" y="-126" width="17" height="7" rx="2" fill="#eef1ff"/><rect x="-39" y="-57" width="27" height="29" rx="2" fill="url(#window)"/><rect x="12" y="-57" width="27" height="29" rx="2" fill="url(#window)"/><path d="M-25.5-57V-28M-39-42H-12M25.5-57V-28M12-42H39" stroke="#8a5a50" stroke-width="2"/><rect x="-8" y="-36" width="16" height="29" rx="7" fill="#42303a"/><circle cx="4" cy="-20" r="1.7" fill="#f2c879"/><circle cx="0" cy="-44" r="3" fill="#ffe6ad"/><circle cx="0" cy="-44" r="9" fill="#ffd08a" opacity=".3"/><path d="M-59-7Q0-12 59-7" stroke="#f1f4ff" stroke-width="8" stroke-linecap="round"/></g>
+      <g id="bunny">
+        <ellipse cx="0" cy="1" rx="20" ry="3.4" fill="#6f80bd" opacity=".4"/>
+        <ellipse cx="6" cy="-47" rx="3.8" ry="11" transform="rotate(-14 6 -38)" fill="#f3ece6"/>
+        <ellipse cx="13" cy="-48" rx="3.8" ry="11" transform="rotate(6 13 -38)" fill="#fffaf4"/>
+        <ellipse cx="13" cy="-47" rx="1.7" ry="7.5" transform="rotate(6 13 -38)" fill="#f7b9c4"/>
+        <circle cx="-15" cy="-12" r="5.5" fill="#fff"/>
+        <ellipse cx="0" cy="-13" rx="15.5" ry="12.5" fill="#fffaf4"/>
+        <circle cx="12" cy="-28" r="10.5" fill="#fffaf4"/>
+        <ellipse cx="-7" cy="-2.5" rx="8" ry="3.6" fill="#efe6dd"/>
+        <ellipse cx="9" cy="-2.5" rx="6" ry="3.2" fill="#efe6dd"/>
+        <path d="M3-21Q11-15 21-20L20-15.5Q11-10.5 3.5-16.5Z" fill="currentColor"/>
+        <path d="M5-17 -1-7 4.5-6 9-14.5Z" fill="currentColor"/>
+        <circle cx="16.5" cy="-29.5" r="1.7" fill="#2b2148"/>
+        <circle cx="17" cy="-30.1" r=".55" fill="#fff"/>
+        <circle cx="22.3" cy="-26.5" r="1.3" fill="#ff93a8"/>
+        <circle cx="13.5" cy="-24" r="2.6" fill="#ff93a8" opacity=".45"/>
+      </g>
+    </defs>
+    <g id="gBack"></g>
+    <g id="gFront"></g>
+    <g id="gTrees"></g>
+    <g id="gCabin"></g>
+    <g id="gLanterns"></g>
+    <g id="gTrail"></g>
+    <g id="gDates"></g>
+    <g id="him">
+      <g class="hop"><g transform="scale(-1 1)"><use href="#bunny" style="color:#7fc9a6"/></g></g>
+      <path class="thought" transform="translate(-24 -50)" d="M0 4C-7-1-5-7 0-3.5 5-7 7-1 0 4Z"/>
+      <text class="who" x="-2" y="-66">me</text>
+    </g>
+    <g id="her">
+      <g class="hop">
+        <rect x="-31" y="-14" width="12" height="13" rx="2.5" fill="#c9556f"/>
+        <path d="M-27.5-14v-4h5v4" fill="none" stroke="#8d3a4e" stroke-width="1.4"/>
+        <path d="M-31-8h12" stroke="#8d3a4e" stroke-width="1"/>
+        <use href="#bunny" style="color:#ff93a8"/>
+      </g>
+      <text class="who" x="4" y="-66">you</text>
+    </g>
+    <g id="together"><path d="M0 4C-7-1-5-7 0-3.5 5-7 7-1 0 4Z"/></g>
+  </svg>
+</section>
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <script>
-// Original UTC times are retained; only the calendar dates have changed.
-const startDate = new Date('2026-12-07T18:30:00Z');
-const targetDate = new Date('2026-12-22T20:00:00Z');
-const root = document.documentElement;
+/* ───────── Everything you might want to change lives here ───────── */
+const CONFIG = {
+  herName: '',                         // 
+  start:   '2026-12-07T18:30:00Z',     // when the waiting began (UTC)
+  arrival: '2026-12-21T20:00:00Z',     // when she arrives (UTC). 20:00 UTC is 22:00 in Cyprus
+  signature: 'your nini ♥',
+  // One note per day, first to last. The page shows the next one after each midnight.
+  notes: [
+    "The countdown starts tonight. I'm already counting.",
+    "I asked the moon to keep an eye on you until I can.",
+    "Saw something funny today and turned to tell you. Soon I can.",
+    "The lights are up. Tell me if they're crooked when you get here.",
+    "I'm practising my hug. It's going to be a long one.",
+    "Hot chocolate tastes better with two cups. Yours is waiting.",
+    "Every night the path to me gets a little shorter.",
+    "Halfway, my bunny. The porch light is on for you.",
+    "I keep checking this timer to see if it goes faster. It doesn't. I checked again.",
+    "Five sleeps. I'm counting them out loud now.",
+    "The tree looks unfinished. It's waiting for you.",
+    "Three sleeps. Pack the warm socks.",
+    "Two sleeps. I can't stop looking at the door.",
+    "Tomorrow. Tomorrow. Tomorrow.",
+    "Today I get to hold you. Hurry, my love."
+  ],
+  arrivedNote: "You're here. Best Christmas present I ever got."
+};
+/* ─────────────────────────────────────────────────────────────────── */
+
 const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = new Intl.NumberFormat('en-US');
 const pad = n => String(n).padStart(2,'0');
-const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
-function mixColor(a,b,t) {
- const c = s => s.match(/../g).map(x=>parseInt(x,16));
- const x=c(a),y=c(b);
- return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const clamp = (n,a,b) => Math.min(b,Math.max(a,n));
+const rnd = (a,b) => a + Math.random()*(b-a);
+const start = new Date(CONFIG.start).getTime();
+const target = new Date(CONFIG.arrival).getTime();
+// Add #together to the link to preview the moment she arrives.
+const clock = () => location.hash === '#together' ? target : Date.now();
+
+// Every local midnight between the start and the arrival: one lantern, one sleep, one note each.
+const midnights = [];
+{ const d = new Date(start); d.setHours(24,0,0,0); while (d.getTime() < target) { midnights.push(d.getTime()); d.setDate(d.getDate()+1); } }
+
+const setText = (el,str) => { if (el._t !== str) { el.textContent = str; el._t = str; } };
+const setDigits = (el,str) => { if (el._t !== str) { el.innerHTML = [...str].map(c => `<span class="d">${c}</span>`).join(''); el._t = str; } };
+const part = (ms,opts) => new Intl.DateTimeFormat('en-GB',opts).format(new Date(ms));
+
+function mixColor(a,b,t){
+  const c = s => s.match(/../g).map(x => parseInt(x,16));
+  const x = c(a), y = c(b);
+  return '#' + x.map((v,i) => Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
-function updateScene(now) {
- const p=clamp((now-startDate)/(targetDate-startDate),0,1);
- root.style.setProperty('--night',mixColor('08172c','152e36',p));
- root.style.setProperty('--mid',mixColor('163e50','3e5554',p));
- root.style.setProperty('--horizon',mixColor('527182','b58a78',p));
- root.style.setProperty('--warm',p.toFixed(5));
- root.style.setProperty('--progress',`${p*100}%`);
- $('percent').textContent=`${(p*100).toFixed(2)}%`;
- $('progress').setAttribute('aria-valuenow',(p*100).toFixed(2));
+
+/* ── Static words ── */
+$('arrival').textContent = `Arriving ${part(target,{weekday:'long'})} ${part(target,{day:'numeric',month:'long'})} · ${part(target,{hour:'2-digit',minute:'2-digit',hour12:false})}`;
+$('noteSign').textContent = CONFIG.signature;
+const arrivalLine = $('arrival').textContent;
+const defaultSubtitle = CONFIG.herName ? `${CONFIG.herName}, every second brings you closer.` : 'Every second brings you closer, my love.';
+
+/* ── Kisses ── */
+let kisses = 0;
+try { kisses = parseInt(localStorage.getItem('love-countdown-kisses'),10) || 0; } catch(e){}
+const showKisses = () => { $('kissCount').textContent = kisses ? `${fmt.format(kisses)} ${kisses===1?'kiss':'kisses'} so far` : ''; };
+showKisses();
+
+/* ── Garland ── */
+function buildGarland(){
+  const svg = $('garland'), wire = $('wire'), W = innerWidth;
+  svg.setAttribute('viewBox',`0 0 ${W} 70`);
+  const n = Math.max(2,Math.round(W/300)), step = W/n;
+  let d = 'M0 -4';
+  for (let i=0;i<n;i++) d += ` Q${((i+.5)*step).toFixed(1)} ${i%2?44:58} ${((i+1)*step).toFixed(1)} ${i===n-1?-4:5}`;
+  wire.setAttribute('d',d);
+  const len = wire.getTotalLength(), count = Math.round(len/40);
+  const colors = ['#ffd08a','#ff93a8','#b7e3d4','#fff3c9'];
+  let html = '';
+  for (let i=0;i<count;i++){
+    const p = wire.getPointAtLength(len*(i+.5)/count), c = colors[i%colors.length];
+    html += `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><rect x="-2" width="4" height="5" fill="#3d4a70"/><ellipse class="bulb" cy="9" rx="3.5" ry="6" fill="${c}" style="filter:drop-shadow(0 0 5px ${c});animation-delay:${(-(i%7)*.43).toFixed(2)}s"/></g>`;
+  }
+  $('lights').innerHTML = html;
 }
-function updateCountdown() {
- const ms=Math.max(0,targetDate-Date.now());
- const s=Math.floor(ms/1000);
- $('days').textContent=pad(Math.floor(s/86400));
- $('hours').textContent=pad(Math.floor(s%86400/3600));
- $('minutes').textContent=pad(Math.floor(s%3600/60));
- $('seconds').textContent=pad(s%60);
- $('totalHours').textContent=fmt.format(Math.floor(ms/3600000));
- $('totalMinutes').textContent=fmt.format(Math.floor(ms/60000));
- $('totalSeconds').textContent=fmt.format(s);
- $('totalMilliseconds').textContent=fmt.format(ms);
- if(ms===0){$('title').textContent="We're together!";$('subtitle').textContent='Merry Christmas, my love!';}
+
+/* ── The path: hills, cabin, lanterns, two bunnies ── */
+const scene = $('scene');
+let W=0,H=0,s=1,bs=1,x0=0,xEnd=0,himX=0,cabinX=0,lastTrail=-1;
+const ground = x => { const t=x/W; return H*(.735+.045*Math.sin(t*5.2+.8)+.012*Math.sin(t*14+2)); };
+const ridge  = x => { const t=x/W; return H*(.55+.06*Math.sin(t*6.3+3)+.02*Math.sin(t*17)); };
+const far    = x => { const t=x/W; return H*(.40+.08*Math.sin(t*4+1)); };
+function hill(fn){
+  let d = `M0 ${H} L0 ${fn(0).toFixed(1)}`;
+  for (let i=1;i<=90;i++){ const x = W*i/90; d += ` L${x.toFixed(1)} ${fn(x).toFixed(1)}`; }
+  return d + ` L${W} ${H}Z`;
 }
-const colors=['#ffd995','#f6a0a5','#b7ddd0','#fff3c9'];
-const ns='http://www.w3.org/2000/svg';
-const wire=$('wire'), length=wire.getTotalLength();
-for(let i=0;i<43;i++){
- const p=wire.getPointAtLength(length*(i+.5)/43);
- if(p.x<0||p.x>1200) continue;
- const g=document.createElementNS(ns,'g');g.setAttribute('transform',`translate(${p.x} ${p.y})`);
- const cap=document.createElementNS(ns,'rect');cap.setAttribute('x','-2');cap.setAttribute('width','4');cap.setAttribute('height','5');cap.setAttribute('fill','#466454');g.append(cap);
- const bulb=document.createElementNS(ns,'ellipse');bulb.setAttribute('cy','9');bulb.setAttribute('rx','3.5');bulb.setAttribute('ry','6');bulb.setAttribute('fill',colors[i%colors.length]);bulb.setAttribute('class','bulb');bulb.style.filter=`drop-shadow(0 0 5px ${colors[i%colors.length]})`;bulb.style.animationDelay=`${-(i%7)*.43}s`;g.append(bulb);$('lights').append(g);
+const fir = (x,y,k,extra='') => `<use href="#fir" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})"${extra}/>`;
+
+function layout(){
+  const r = scene.getBoundingClientRect();
+  W = Math.max(280,r.width); H = Math.max(200,r.height);
+  scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s = clamp(W/1000,.55,1.05); bs = clamp(W/800,.7,1.15);
+  const ls = clamp(W/900,.6,1.1);
+  cabinX = W-160*s; himX = cabinX-108*s; xEnd = himX-44*bs; x0 = Math.max(28,W*.06);
+
+  let back = `<path d="${hill(far)}" fill="#2b3273"/><path d="${hill(ridge)}" fill="#55629f"/><g opacity=".7">`;
+  [[.04,.5],[.12,.36],[.2,.46],[.31,.3],[.43,.4],[.54,.34],[.63,.46],[.74,.32],[.93,.5]].forEach(([t,k]) => { back += fir(W*t,ridge(W*t)+6,k*s*1.25); });
+  $('gBack').innerHTML = back + '</g>';
+
+  $('gFront').innerHTML = `<path d="${hill(ground)}" fill="url(#snowG)"/><path d="${hill(x => ground(x)+H*.14+7*Math.sin(x/W*9))}" fill="#fff" opacity=".32"/>`;
+
+  let trees = '';
+  [[.25,.62],[.47,.86],[.585,.5]].forEach(([t,k]) => { trees += fir(W*t,ground(W*t)+4,k*s); });
+  $('gTrees').innerHTML = trees;
+
+  const cy = ground(cabinX)+8*s, tx = cabinX+98*s, ty = ground(tx)+6*s;
+  $('gCabin').innerHTML =
+    `<ellipse cx="${cabinX}" cy="${cy+6*s}" rx="${120*s}" ry="${15*s}" fill="#ffd08a" opacity=".2"/>` +
+    `<g transform="translate(${tx} ${ty}) scale(${.8*s})"><use href="#fir"/><path d="M0-153 3-145 12-145 5-140 8-132 0-137 -8-132 -5-140 -12-145 -3-145Z" fill="#ffe6a1" style="filter:drop-shadow(0 0 6px #ffd78b)"/><path d="M-22-91Q0-75 22-91M-37-54Q0-32 37-54M-49-20Q0 3 49-20" stroke="#e9c585" stroke-width="1.8" fill="none"/><g fill="#ff93a8"><circle class="bulb" cx="-18" cy="-83" r="4"/><circle class="bulb" cx="21" cy="-56" r="4" style="animation-delay:-1s"/><circle class="bulb" cx="-34" cy="-25" r="4" style="animation-delay:-2s"/></g><g fill="#fff0ad"><circle class="bulb" cx="12" cy="-94" r="3" style="animation-delay:-.5s"/><circle class="bulb" cx="-16" cy="-49" r="3" style="animation-delay:-1.5s"/><circle class="bulb" cx="26" cy="-18" r="3" style="animation-delay:-2.5s"/></g></g>` +
+    `<g transform="translate(${cabinX} ${cy}) scale(${.92*s})"><g transform="translate(34.5 -128)"><circle class="puff" r="6"/><circle class="puff" r="6" style="animation-delay:-2s"/><circle class="puff" r="6" style="animation-delay:-4s"/></g><use href="#cabin"/></g>`;
+
+  let lan = '';
+  midnights.forEach((m,i) => {
+    const x = x0+(xEnd-x0)*(m-start)/(target-start), y = ground(x)+2;
+    lan += `<g class="lantern" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${ls})"><circle class="halo" cy="-17" r="15"/><path d="M0 0V-13" stroke="#3c3458" stroke-width="1.6"/><rect class="flame" x="-3" y="-22" width="6" height="9" rx="2" style="animation-delay:${(-(i%5)*.6).toFixed(1)}s"/><path d="M-4-22h8" stroke="#3c3458" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  });
+  $('gLanterns').innerHTML = lan;
+
+  $('gDates').innerHTML =
+    `<text class="scene-date" x="${(x0-8).toFixed(1)}" y="${(ground(x0)+30).toFixed(1)}">${part(start,{day:'numeric',month:'short'})}</text>` +
+    `<text class="scene-date" text-anchor="middle" x="${cabinX.toFixed(1)}" y="${(cy+30*s).toFixed(1)}">${part(target,{day:'numeric',month:'short'})}</text>`;
+
+  $('him').setAttribute('transform',`translate(${himX.toFixed(1)} ${(ground(himX)+5).toFixed(1)}) scale(${bs})`);
+  $('together').setAttribute('transform',`translate(${((xEnd+himX)/2).toFixed(1)} ${(ground(himX)-66*bs).toFixed(1)}) scale(${(bs*2.6).toFixed(2)})`);
+  lastTrail = -1; lastS = -1;
 }
-for(let i=0;i<65;i++){
- const f=document.createElement('span');f.className='flake';
- const duration=9+Math.random()*16;
- const props={x:`${Math.random()*100}%`,size:`${1.5+Math.random()*3.5}px`,opacity: .18+Math.random()*.55,duration:`${duration}s`,delay:`${-Math.random()*duration}s`,drift:`${Math.random()*100-50}px`,still:`${Math.random()*100}%`};
- for(const [k,v] of Object.entries(props))f.style.setProperty('--'+k,v);
- $('snowfall').append(f);
+
+function updateScene(p,lit){
+  const hx = x0+(xEnd-x0)*p;
+  $('her').setAttribute('transform',`translate(${hx.toFixed(2)} ${(ground(hx)+5).toFixed(2)}) scale(${bs})`);
+  const lanterns = $('gLanterns').children;
+  for (let i=0;i<lanterns.length;i++) lanterns[i].classList.toggle('lit',i<lit);
+  const gap = 9*bs, n = Math.max(0,Math.floor((hx-20*bs-x0)/gap));
+  if (n !== lastTrail){
+    lastTrail = n; let t = '';
+    for (let i=0;i<n;i++){ const x = x0-6*bs+i*gap; t += `<ellipse cx="${x.toFixed(1)}" cy="${(ground(x)+8*bs+(i%2?2.4*bs:0)).toFixed(1)}" rx="${(2.3*bs).toFixed(1)}" ry="${(1.2*bs).toFixed(1)}" fill="#8e9dd2" opacity=".75"/>`; }
+    $('gTrail').innerHTML = t;
+  }
 }
-updateCountdown();updateScene(Date.now());
-setInterval(updateCountdown,30);
-setInterval(()=>updateScene(Date.now()),1000);
+
+/* ── The countdown ── */
+let lastS = -1, wasArrived = false;
+function tick(){
+  const now = clock(), ms = Math.max(0,target-now);
+  setText($('totalMs'),fmt.format(ms));
+  const sec = Math.floor(ms/1000);
+  if (sec === lastS) return;
+  lastS = sec;
+  setDigits($('days'),pad(Math.floor(sec/86400)));
+  setDigits($('hours'),pad(Math.floor(sec%86400/3600)));
+  setDigits($('minutes'),pad(Math.floor(sec%3600/60)));
+  setDigits($('seconds'),pad(sec%60));
+  setText($('totalHours'),fmt.format(Math.floor(ms/3600000)));
+  setText($('beats'),fmt.format(Math.floor(sec*1.2)));   // a calm heart, 72 beats a minute
+
+  const arrived = ms === 0;
+  const passed = midnights.filter(m => now >= m).length, left = midnights.length-passed;
+  setText($('sleeps'),String(left));
+  const lit = arrived ? midnights.length : passed;
+  const p = clamp((now-start)/(target-start),0,1);
+  setText($('percent'),`${(p*100).toFixed(2)}%`);
+  $('progress').setAttribute('aria-valuenow',(p*100).toFixed(2));
+  setText($('lanternLine'),arrived ? 'Every lantern is lit. Welcome home.' : `One lantern for every night apart. ${lit} lit, ${midnights.length-lit} to go.`);
+
+  setText($('noteDay'),`${part(now,{weekday:'long'})} ${part(now,{day:'numeric',month:'long'})}`);
+  setText($('noteText'),arrived ? CONFIG.arrivedNote : CONFIG.notes[Math.min(passed,CONFIG.notes.length-1)]);
+
+  if (arrived !== wasArrived || $('title')._set === undefined){
+    $('title')._set = true;
+    $('title').innerHTML = arrived ? "We're <em>together!</em>" : "Until we're <em>together</em>";
+    $('subtitle').textContent = arrived ? 'Merry Christmas, my love.' : defaultSubtitle;
+    $('arrival').textContent = arrived ? arrivalLine.replace('Arriving','Together since') : arrivalLine;
+    document.body.classList.toggle('arrived',arrived);
+    if (arrived && !reduce) for (let i=0;i<5;i++) setTimeout(() => burst(rnd(.15,.85)*innerWidth,rnd(.25,.7)*innerHeight,12),i*260);
+    wasArrived = arrived;
+  }
+
+  root.style.setProperty('--night',mixColor('070b26','15123a',p));
+  root.style.setProperty('--dusk',mixColor('1d2357','3b2a68',p));
+  root.style.setProperty('--horizon',mixColor('4a4f8f','b8788f',p));
+  root.style.setProperty('--warm',p.toFixed(4));
+  updateScene(p,lit);
+}
+
+/* ── Sky: stars, shooting stars, snow, hearts ── */
+const starsC = $('stars'), fxC = $('fx');
+const sctx = starsC.getContext('2d'), fctx = fxC.getContext('2d');
+let vw=0, vh=0, stars=[], flakes=[], hearts=[], shoot=null, nextShoot=4;
+function sizeCanvases(){
+  const dpr = Math.min(2,devicePixelRatio||1);
+  vw = innerWidth; vh = innerHeight;
+  for (const c of [starsC,fxC]){ c.width = vw*dpr; c.height = vh*dpr; c.getContext('2d').setTransform(dpr,0,0,dpr,0,0); }
+  const tints = ['255,246,220','210,226,255','255,208,150'];
+  stars = Array.from({length:clamp(Math.round(vw*vh/7000),50,230)},() => ({x:Math.random()*vw,y:Math.random()*vh*.74,r:rnd(.4,1.5),a:rnd(.35,.95),sp:rnd(.4,1.6),ph:rnd(0,6.3),c:tints[Math.floor(Math.random()*3)]}));
+  flakes = Array.from({length:clamp(Math.round(vw*vh/5200),45,150)},() => { const z = Math.random(); return {x:Math.random()*vw,y:Math.random()*vh,r:1+z*2.6,vy:16+z*38,sw:rnd(.4,1.2),ph:rnd(0,6.3),a:.25+z*.6}; });
+}
+function drawStars(t){
+  sctx.clearRect(0,0,vw,vh);
+  for (const st of stars){
+    const fade = 1-clamp((st.y-vh*.5)/(vh*.24),0,1);
+    sctx.fillStyle = `rgba(${st.c},${(st.a*fade*(reduce?1:.62+.38*Math.sin(t*st.sp+st.ph))).toFixed(3)})`;
+    sctx.beginPath(); sctx.arc(st.x,st.y,st.r,0,6.3); sctx.fill();
+  }
+  if (shoot){
+    const k = shoot.life/shoot.max, a = Math.sin(Math.PI*k);
+    const g = sctx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*.16,shoot.y-shoot.vy*.16);
+    g.addColorStop(0,`rgba(255,244,214,${a.toFixed(3)})`); g.addColorStop(1,'rgba(255,244,214,0)');
+    sctx.strokeStyle = g; sctx.lineWidth = 1.6; sctx.lineCap = 'round';
+    sctx.beginPath(); sctx.moveTo(shoot.x,shoot.y); sctx.lineTo(shoot.x-shoot.vx*.16,shoot.y-shoot.vy*.16); sctx.stroke();
+  }
+}
+function drawHeart(x,y,size,rot,alpha,color){
+  fctx.save(); fctx.translate(x,y); fctx.rotate(rot); fctx.scale(size/10,size/10);
+  fctx.globalAlpha = alpha; fctx.fillStyle = color;
+  fctx.beginPath(); fctx.moveTo(0,4); fctx.bezierCurveTo(-7,-1,-5,-7,0,-3.5); fctx.bezierCurveTo(5,-7,7,-1,0,4); fctx.fill();
+  fctx.restore();
+}
+function burst(x,y,n){
+  const cols = ['#ff93a8','#ffb7c5','#ffd08a','#ffffff','#ff7b96'];
+  for (let i=0;i<n;i++) hearts.push({x,y,vx:rnd(-70,70),vy:rnd(-190,-70),life:0,max:rnd(1.3,2.3),size:rnd(13,27),rot:rnd(-.5,.5),ph:rnd(0,6.3),c:cols[Math.floor(Math.random()*cols.length)]});
+}
+function drawFx(t,dt){
+  fctx.clearRect(0,0,vw,vh);
+  fctx.fillStyle = '#fff';
+  for (const f of flakes){
+    f.y += f.vy*dt; f.x += (Math.sin(t*f.sw+f.ph)*14+8)*dt;
+    if (f.y > vh+6){ f.y = -6; f.x = Math.random()*vw; }
+    if (f.x > vw+6) f.x = -6;
+    fctx.globalAlpha = f.a; fctx.beginPath(); fctx.arc(f.x,f.y,f.r,0,6.3); fctx.fill();
+  }
+  fctx.globalAlpha = 1;
+  hearts = hearts.filter(h => h.life < h.max);
+  for (const h of hearts){
+    h.life += dt; h.vy *= 1-.6*dt; h.vx *= 1-1.2*dt;
+    h.x += (h.vx+Math.sin(t*3+h.ph)*18)*dt; h.y += h.vy*dt;
+    drawHeart(h.x,h.y,h.size*Math.min(1,h.life*6),h.rot+Math.sin(t*2+h.ph)*.2,clamp((h.max-h.life)/.7,0,1),h.c);
+  }
+}
+let lastT = performance.now();
+function frame(now){
+  const dt = Math.min(.05,(now-lastT)/1000), t = now/1000; lastT = now;
+  if (shoot){ shoot.life += dt; shoot.x += shoot.vx*dt; shoot.y += shoot.vy*dt; if (shoot.life >= shoot.max) shoot = null; }
+  else if ((nextShoot -= dt) <= 0){ shoot = {x:rnd(.05,.6)*vw,y:rnd(.04,.3)*vh,vx:rnd(380,560),vy:rnd(120,230),life:0,max:rnd(.7,1.1)}; nextShoot = rnd(7,18); }
+  if (wasArrived && Math.random() < dt*5) burst(Math.random()*vw,vh+10,1);
+  drawStars(t); drawFx(t,dt); tick();
+  requestAnimationFrame(frame);
+}
+
+document.addEventListener('click',e => {
+  kisses++; showKisses();
+  try { localStorage.setItem('love-countdown-kisses',String(kisses)); } catch(err){}
+  if (!reduce) burst(e.clientX,e.clientY,8);
+});
+
+function rebuild(){ sizeCanvases(); buildGarland(); layout(); tick(); if (reduce){ drawStars(0); drawFx(0,0); } }
+let resizeTimer;
+addEventListener('resize',() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(rebuild,120); });
+addEventListener('hashchange',() => { lastS = -1; tick(); });
+rebuild();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastS = -1; tick(); });
+if (reduce) setInterval(tick,1000); else requestAnimationFrame(frame);
 </script>
 </body>
 </html>
